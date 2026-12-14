@@ -41,6 +41,7 @@ From any configuration, it is always possible to return to the base configuratio
 
 > **(3)** Starting from a configuration of a given parity, it is always possible to reach any configuration with the same parity using an even number of swaps.
 
+*(See [Experiment 1](../experiments/experiment_01.ipynb))*
 
 ### 1.2 Tracking Piece Positions
 
@@ -88,7 +89,7 @@ Consider the configuration in which the cube is solved except for $2$ corners wh
 
 From **(4)**, it follows that starting from a solved cube, there is no sequence of face rotations that can produce this configuration. In general, it is not possible to reach configurations in which the edge set and the corner set have opposite parity.
 
-[Experiment X](../experiments/xx_experiment.ipynb) shows two sequences of moves that allow applying $2$ arbitrary swaps to the corner set while leaving the edges unchanged, and vice versa.
+[Experiment 2](../experiments/experiment_02.ipynb) shows two sequences of moves that allow applying $2$ arbitrary swaps to the corner set while leaving the edges unchanged, and vice versa.
 
 Therefore, starting from the solved cube, from (3) we known that we can reach any even parity configuration by repeatedly applying these $2$-swap. To reach configurations where both sets have odd parity, it suffices to first apply a single $90^\circ$ outer face rotation, which brings both sets to odd parity, and then proceed in the same way using **(3)**. Combining this with **(4)**, we can conclude that:
 
