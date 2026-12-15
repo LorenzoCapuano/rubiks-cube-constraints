@@ -99,9 +99,9 @@ Therefore, starting from the solved cube, from (3) we known that we can reach an
 
 ### 2.1 Tracking Piece Rotation
 
-Now we analyze the rotation constraints starting with the corners, the same reasoning can later be applied to the edges to draw similar conclusions.
+Now we analyze the rotation constraints of the corners, the same reasoning can later be applied to the edges to draw similar conclusions.
 
-Assume we observe each corner so that all $3$ of its exposed faces are visible. When numbering the faces of a corner clockwise with respect to the fixed center pieces, we see that there are $3$ possible numberings, depending on which face we start counting from.
+Assume we observe each corner so that all $3$ of its exposed faces are visible. When numbering the faces of a corner clockwise, we see that there are $3$ possible numberings, depending on which face we start counting from.
 
 We define the relative rotation of a numbering $B$ with respect to a numbering $A$ as the minimum number of clockwise rotations $R$ that $A$ must undergo to match $B$:
 
@@ -178,16 +178,14 @@ Since each $\text{SwR}$ affects only two corner positions (leaving all other ter
 
 $$W_{k+1} = W_k \quad \forall k \ge 0 \implies W_k = W_0 \qquad (11)$$
 
-[Experiment X](../experiments/experiment_xx.ipynb) shows a sequence of moves that allows applying $R$ and $R^{-1}$ to two arbitrary corners or edges, respectively, while keeping their positions and the rest of the cube unchanged.
-
-Therefore, once the pieces are placed in the desired positions, given any target configuration of relative rotations $(C_1, C_2, \dots, C_8)$ with total sum $W_0$, we can apply this sequence repeatedly to arbitrarily set the rotations of the first $7$ corners (using the $8$-th corner to compensate). The rotation of the last corner will necessarily be such that $W_0$ remains constant, meaning it will match $C_8$. Combining this with (11), it follows that:
-
-> **(11)** For any reachable arrangement of piece positions, a configuration of relative corner rotations $(C_1, C_2, \dots, C_8)$ is reachable if and only if its sum modulo $3$ equals $W_0$.
-
 Applying the same reasoning to edges, noting that each edge has $2$ exposed faces instead of $3$, let $P_E$ denote the set of the $12$ edge positions, and let $W'_k$ be the corresponding sum of relative edge rotations:
 
 $$W'_k = \left(\sum_{j \in P_E} p'(N_k(j), B(j))\right) \bmod 2 = W'_0$$
 
-We therefore arrive at the same conclusion:
+[Experiment X](../experiments/experiment_xx.ipynb) shows a sequence of moves that allows applying $R$ and $R^{-1}$ to two arbitrary corners or edges, respectively, while keeping their positions and the rest of the cube unchanged.
 
-> **(12)** For any reachable arrangement of piece positions, a configuration of relative edge rotations $(E_1, E_2, \dots, E_{12})$ is reachable if and only if its sum modulo $2$ equals $W'_0$.
+Therefore, once the pieces are placed in the desired positions, given any target configuration of relative rotations $(C_1, C_2, \dots, C_n)$ with total sum $W_0$, we can apply this sequence repeatedly to arbitrarily set the rotations of the first $n-1$ pieces (using the $n$-th piece to compensate). The rotation of the last piece will necessarily be such that $W_0$ remains constant, meaning it will match $C_n$. Combining this with (11), it follows that:
+
+> **(12)** For any reachable arrangement of piece positions, a configuration of relative corner rotations $(C_1, C_2, \dots, C_8)$ is reachable if and only if its sum modulo $3$ equals $W_0$.
+
+> **(13)** For any reachable arrangement of piece positions, a configuration of relative edge rotations $(E_1, E_2, \dots, E_{12})$ is reachable if and only if its sum modulo $2$ equals $W'_0$.
