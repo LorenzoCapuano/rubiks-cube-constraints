@@ -130,7 +130,7 @@ In Section 1.4, we showed that, in terms of piece positions, a $90^\circ$ rotati
 
 This means that any rotation constraint imposed by $\text{SwR}$ also applies to face rotations: if it did not, a sequence of face rotations could bypass the constraint, which would mean that there exists an equivalent $\text{SwR}$ sequence that could also bypass it, leading to a contradiction.
 
-### 2.2 Rotation Constraints
+### 2.3 Rotation Constraints
 
 From **(7)**, it follows that after $\text{SwR}(a, b)$, both $p(S_0(A), Y)$ and $p(S_1(B), X)$ are well-defined. Moreover, since $S_0$ and $S_1$ are rigid rotations that preserve clockwise orientation by **(7)**, applying a rotation $R^k$ to $A$ before $\text{SwR}$ is equivalent to applying the same rotation to $S_0(A)$ (i.e., $S_0(R^k(A)) = R^k(S_0(A))$, and analogously for $S_1$ and $B$). Using **(6)**, we obtain:
 
