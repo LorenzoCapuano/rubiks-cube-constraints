@@ -11,19 +11,19 @@ We associate a base position with each element, when every element is in its bas
 
 If from each element we draw an arrow pointing to its base position, we notice that cycles are formed. Elements that are already in their base position form cycles of length $1$.
 
-<p align="left">
+<p align="center">
   <img src="images/cycles_example.png" alt="Cycles formation" width="400">
 </p>
 
 If we perform a swap between two elements in two different cycles, we see that they merge into a single cycle.
 
-<p align="left">
+<p align="center">
   <img src="images/cycles_merge.png" alt="Merging cycles" width="400">
 </p>
 
 If we perform a swap between two elements in the same cycle, we see that it splits into $2$ cycles.
 
-<p align="left">
+<p align="center">
   <img src="images/cycles_split.png" alt="Splitting a cycle" width="400">
 </p>
 
@@ -51,7 +51,7 @@ Since a corner cannot take the position of an edge and vice versa, we can split 
 
 We number the possible positions of corners and edges separately and arbitrarily. This numbering is not based on absolute position in space, but rather on the $6$ center squares, whose relative positions cannot be changed. This has the advantage that rotating the entire cube does not count as a displacement of the pieces. Indeed, rotating the whole cube in space cannot change whether it is solved or not.
 
-<p align="left">
+<p align="center">
   <img src="images/cube_positions.png" alt="Cube_Positions" width="300">
 </p>
 
@@ -69,7 +69,7 @@ All of these rotations can be obtained by repeating a $90^\circ$ rotation. Moreo
 
 When we rotate an outer face by $90^\circ$, we cause a cyclic shift of the corners and edges on that face in the same direction. In the case of a 3x3 cube, this displacement is equivalent to applying an odd number of swaps to both the corner set and the edge set:
 
-<p align="left">
+<p align="center">
   <img src="images/face_rotation_swaps.png" alt="Outer face rotation as swaps" width="300">
 </p>
 
@@ -83,7 +83,7 @@ So far we are considering only the positions of the pieces and not their orienta
 
 Consider the configuration in which the cube is solved except for $2$ corners whose positions have been swapped. The corner set consists of $6$ cycles of length $1$ and $1$ cycle of length $2$ (containing the two swapped pieces), giving a total of $7$ cycles and thus odd parity. Meanwhile, since the edge set is sorted, it has $12$ cycles of length $1$ and thus even parity.
 
-<p align="left">
+<p align="center">
   <img src="images/swapped_corners.png" alt="Two swapped corners configuration" width="300">
 </p>
 
@@ -95,6 +95,96 @@ Therefore, starting from the solved cube, from (3) we known that we can reach an
 
 > **(5)** Using the allowed moves of the 3x3 Rubik's Cube, a configuration of piece positions is reachable if and only if the edge set and the corner set have the same parity.
 
-## 2. Pieces' Rotation
+## 2. Piece Rotation
 
 ### 2.1 Tracking Piece Rotation
+
+Now we analyze the rotation constraints starting with the corners, the same reasoning can later be applied to the edges to draw similar conclusions.
+
+Assume we observe each corner so that all $3$ of its exposed faces are visible. When numbering the faces of a corner clockwise with respect to the fixed center pieces, we see that there are $3$ possible numberings, depending on which face we start counting from.
+
+We define the relative rotation of a numbering $B$ with respect to a numbering $A$ as the minimum number of clockwise rotations $R$ that $A$ must undergo to match $B$:
+
+$$p_{B,A} = k \bmod 3, \quad \text{where } R^k(A) = B \tag{6}$$
+
+<p align="center">
+  <img src="images/relative_rotations.png" alt="Relative rotations" width="400">
+</p>
+
+Therefore, by numbering the $3$ colors of a corner piece clockwise, we can assign to that piece a relative rotation with respect to a reference numbering chosen for its current position.
+
+### 2.2 Swap with Rotation
+
+Consider two adjacent corners belonging to the same face $f$, and assign to their positions two arbitrary clockwise reference numberings $X$ and $Y$, respectively. Let $a$ and $b$ denote the pieces currently located at these two corner positions, with arbitrary clockwise color numberings $A$ and $B$, respectively.
+
+We define $\text{SwR}(a, b)$ as a swap with rotation between pieces $a$ and $b$ about the axis perpendicular to $f$ (where $b$'s position lies at $+90^\circ$ from $a$'s): piece $a$ undergoes a transformation $S_0$ that moves it to $b$'s position with a $+90^\circ$ rotation, while piece $b$ undergoes a transformation $S_1$ that moves it to $a$'s position with a $-90^\circ$ rotation.
+
+<p align="center">
+  <img src="images/swap_with_rot.png" alt="Swap with rotation" height="200">
+</p>
+
+Note that:
+> **(7)** Given two pieces with a clockwise numbering, after applying $\text{SwR}$ to them they maintain a clockwise numbering in their new positions as well.
+
+In Section 1.4, we showed that, in terms of piece positions, a $90^\circ$ rotation of an outer face is equivalent to applying $3$ swaps. Note that this equivalence also holds for $\text{SwR}$: using $3$ consecutive $\text{SwR}$ operations, we can completely describe both the position and rotation changes of the corners caused by a $90^\circ$ rotation of a face.
+
+This means that any rotation constraint imposed by $\text{SwR}$ also applies to face rotations: if it did not, a sequence of face rotations could bypass the constraint, which would mean that the equivalent $\text{SwR}$ sequence could also bypass it, leading to a contradiction.
+
+### 2.2 Rotation Constraints
+
+From **(7)**, it follows that after $\text{SwR}(a, b)$, both $p_{S_0(A), Y}$ and $p_{S_1(B), X}$ are well-defined. Moreover, since $S_0$ and $S_1$ are rigid rotations that preserve clockwise orientation by **(7)**, applying a rotation $R^k$ to $A$ before $\text{SwR}$ is equivalent to applying the same rotation to $S_0(A)$ (i.e., $S_0(R^k(A)) = R^k(S_0(A))$, and analogously for $S_1$ and $B$). Using **(6)**, we obtain:
+
+$$p_{S_0(R^k(A)), Y} = (p_{S_0(A), Y} + k) \bmod 3 \tag{8a}$$
+
+$$p_{S_1(R^k(B)), X} = (p_{S_1(B), X} + k) \bmod 3 \tag{8b}$$
+
+Since $S_1$ is the inverse transformation of $S_0$, we have $S_1(S_0(A)) = A$, and therefore:
+
+$$p_{S_1(S_0(A)), X} = p_{A, X}$$
+
+Applying **(6)**, **(8a)**, and **(8b)** gives:
+
+$$
+\begin{aligned}
+p_{A, X} = p_{S_1(S_0(A)), X} &= p_{S_1\left(R^{p_{S_0(A), Y}}(Y)\right), X} \\
+&= \left(p_{S_1(Y), X} + p_{S_0(A), Y}\right) \bmod 3 \\
+&= \left(p_{S_1(Y), X} + p_{S_0\left(R^{p_{A, X}}(X)\right), Y}\right) \bmod 3 \\
+&= \left(p_{S_1(Y), X} + p_{S_0(X), Y} + p_{A, X}\right) \bmod 3
+\end{aligned}
+$$
+
+Subtracting $p_{A, X}$ modulo $3$ from both sides, we obtain:
+
+$$\left(p_{S_1(Y), X} + p_{S_0(X), Y}\right) \bmod 3 = 0 \tag{9}$$
+
+From **(6)**, **(8a)**, and **(8b)**, we have:
+
+$$p_{S_0(A), Y} = \left(p_{S_0(X), Y} + p_{A, X}\right) \bmod 3$$
+
+$$p_{S_1(B), X} = \left(p_{S_1(Y), X} + p_{B, Y}\right) \bmod 3$$
+
+Summing the two equations modulo $3$ and applying **(9)**, we obtain:
+
+$$\left(p_{S_0(A), Y} + p_{S_1(B), X}\right) \bmod 3 = \left(p_{A, X} + p_{B, Y}\right) \bmod 3 \tag{10}$$
+
+Given a sequence of $\text{SwR}$ operations $\text{SwR}_1, \text{SwR}_2, \text{SwR}_3, \dots$, let $P$ be the set of the $8$ corner positions. For any $j \in P$, let $N_k(j)$ denote the color numbering of the piece located at position $j$ after the $k$-th $\text{SwR}$ (with $k = 0$ representing the initial configuration), and let $B(j)$ denote the reference numbering associated with position $j$. We define:
+
+$$W_k = \left(\sum_{j \in P} p_{N_k(j), B(j)}\right) \bmod 3$$
+
+Since each $\text{SwR}$ affects only two corner positions (leaving all other terms in the sum unchanged) and preserves the sum of their two relative rotations modulo $3$ by **(10)**, it follows that:
+
+$$W_{k+1} = W_k \quad \forall k \ge 0 \implies W_k = W_0 \tag{11}$$
+
+[Experiment X](../experiments/experiment_xx.ipynb) shows a sequence of moves that allows applying $R$ and $R^{-1}$ to two arbitrary corners or edges, respectively, while keeping their positions and the rest of the cube unchanged.
+
+Therefore, once the pieces are placed in the desired positions, given any target configuration of relative rotations $(C_1, C_2, \dots, C_8)$ with total sum $W_0$, we can apply this sequence repeatedly to arbitrarily set the rotations of the first $7$ corners (using the $8$-th corner to compensate). The rotation of the last corner will necessarily be such that $W_0$ remains constant, meaning it will match $C_8$. Combining this with (11), it follows that:
+
+> **(11)** For any reachable arrangement of piece positions, a configuration of relative corner rotations $(C_1, C_2, \dots, C_8)$ is reachable if and only if its sum modulo $3$ equals $W_0$.
+
+Applying the same reasoning to edges, noting that each edge has $2$ exposed faces instead of $3$, let $P_E$ denote the set of the $12$ edge positions, and let $W'_k$ be the corresponding sum of relative edge rotations:
+
+$$W'_k = \left(\sum_{j \in P_E} p'_{N_k(j), B(j)}\right) \bmod 2 = W'_0$$
+
+We therefore arrive at the same conclusion:
+
+> **(12)** For any reachable arrangement of piece positions, a configuration of relative edge rotations $(E_1, E_2, \dots, E_{12})$ is reachable if and only if its sum modulo $2$ equals $W'_0$.
