@@ -105,7 +105,7 @@ Assume we observe each corner so that all $3$ of its exposed faces are visible. 
 
 We define the relative rotation of a numbering $B$ with respect to a numbering $A$ as the minimum number of clockwise rotations $R$ that $A$ must undergo to match $B$:
 
-$$p_{B,A} = k \bmod 3, \quad \text{where } R^k(A) = B \qquad (6)$$
+$$p(B, A) = k \bmod 3, \quad \text{where } R^k(A) = B \qquad (6)$$
 
 <p align="center">
   <img src="images/relative_rotations.png" alt="Relative rotations" width="400">
@@ -126,50 +126,54 @@ We define $\text{SwR}(a, b)$ as a swap with rotation between pieces $a$ and $b$ 
 Note that:
 > **(7)** Given two pieces with a clockwise numbering, after applying $\text{SwR}$ to them they maintain a clockwise numbering in their new positions as well.
 
-In Section 1.4, we showed that, in terms of piece positions, a $90^\circ$ rotation of an outer face is equivalent to applying $3$ swaps. Note that this equivalence also holds for $\text{SwR}$: using $3$ consecutive $\text{SwR}$ operations, we can completely describe both the position and rotation changes of the corners caused by a $90^\circ$ rotation of a face.
+In Section 1.4, we showed that, in terms of piece positions, a $90^\circ$ rotation of an outer face is equivalent to applying $3$ specific position swaps. Note that this equivalence also holds for $\text{SwR}$: by replacing the $3$ position swaps with the corresponding $\text{SwR}$ operations, we can completely describe both the position and rotation changes of the corners caused by a $90^\circ$ rotation of a face.
 
-This means that any rotation constraint imposed by $\text{SwR}$ also applies to face rotations: if it did not, a sequence of face rotations could bypass the constraint, which would mean that the equivalent $\text{SwR}$ sequence could also bypass it, leading to a contradiction.
+This means that any rotation constraint imposed by $\text{SwR}$ also applies to face rotations: if it did not, a sequence of face rotations could bypass the constraint, which would mean that there exists an equivalent $\text{SwR}$ sequence that could also bypass it, leading to a contradiction.
 
 ### 2.2 Rotation Constraints
 
-From **(7)**, it follows that after $\text{SwR}(a, b)$, both $p_{S_0(A), Y}$ and $p_{S_1(B), X}$ are well-defined. Moreover, since $S_0$ and $S_1$ are rigid rotations that preserve clockwise orientation by **(7)**, applying a rotation $R^k$ to $A$ before $\text{SwR}$ is equivalent to applying the same rotation to $S_0(A)$ (i.e., $S_0(R^k(A)) = R^k(S_0(A))$, and analogously for $S_1$ and $B$). Using **(6)**, we obtain:
+From **(7)**, it follows that after $\text{SwR}(a, b)$, both $p(S_0(A), Y)$ and $p(S_1(B), X)$ are well-defined. Moreover, since $S_0$ and $S_1$ are rigid rotations that preserve clockwise orientation by **(7)**, applying a rotation $R^k$ to $A$ before $\text{SwR}$ is equivalent to applying the same rotation to $S_0(A)$ (i.e., $S_0(R^k(A)) = R^k(S_0(A))$, and analogously for $S_1$ and $B$). Using **(6)**, we obtain:
 
-$$p_{S_0(R^k(A)), Y} = (p_{S_0(A), Y} + k) \bmod 3 \qquad (8a)$$
+$$p(S_0(R^k(A)), Y) = \big(p(S_0(A), Y) + k\big) \bmod 3 \qquad (8a)$$
 
-$$p_{S_1(R^k(B)), X} = (p_{S_1(B), X} + k) \bmod 3 \qquad (8b)$$
+$$p(S_1(R^k(B)), X) = \big(p(S_1(B), X) + k\big) \bmod 3 \qquad (8b)$$
 
 Since $S_1$ is the inverse transformation of $S_0$, we have $S_1(S_0(A)) = A$, and therefore:
 
-$$p_{S_1(S_0(A)), X} = p_{A, X}$$
+$$p(S_1(S_0(A)), X) = p(A, X)$$
 
 Applying **(6)**, **(8a)**, and **(8b)** gives:
 
 $$
+\begin{gathered}
+\text{Let } m = p(S_0(A), Y) \text{ and } n = p(A, X), \text{ so } S_0(A) = R^m(Y) \text{ and } A = R^n(X) \text{ by (6).} \\[8pt]
 \begin{aligned}
-p_{A, X} = p_{S_1(S_0(A)), X} &= p_{S_1\left(R^{p_{S_0(A), Y}}(Y)\right), X} \\
-&= \left(p_{S_1(Y), X} + p_{S_0(A), Y}\right) \bmod 3 \\
-&= \left(p_{S_1(Y), X} + p_{S_0\left(R^{p_{A, X}}(X)\right), Y}\right) \bmod 3 \\
-&= \left(p_{S_1(Y), X} + p_{S_0(X), Y} + p_{A, X}\right) \bmod 3
+p(A, X) = p(S_1(S_0(A)), X) &= p(S_1(R^m(Y)), X) \\[4pt]
+&= \big(p(S_1(Y), X) + m\big) \bmod 3 \\[4pt]
+&= \big(p(S_1(Y), X) + p(S_0(R^n(X)), Y)\big) \bmod 3 \\[4pt]
+&= \big(p(S_1(Y), X) + p(S_0(X), Y) + n\big) \bmod 3 \\[4pt]
+&= \big(p(S_1(Y), X) + p(S_0(X), Y) + p(A, X)\big) \bmod 3
 \end{aligned}
+\end{gathered}
 $$
 
-Subtracting $p_{A, X}$ modulo $3$ from both sides, we obtain:
+Subtracting $p(A, X)$ modulo $3$ from both sides, we obtain:
 
-$$\left(p_{S_1(Y), X} + p_{S_0(X), Y}\right) \bmod 3 = 0 \qquad (9)$$
+$$\big(p(S_1(Y), X) + p(S_0(X), Y)\big) \bmod 3 = 0 \qquad (9)$$
 
 From **(6)**, **(8a)**, and **(8b)**, we have:
 
-$$p_{S_0(A), Y} = \left(p_{S_0(X), Y} + p_{A, X}\right) \bmod 3$$
+$$p(S_0(A), Y) = \big(p(S_0(X), Y) + p(A, X)\big) \bmod 3$$
 
-$$p_{S_1(B), X} = \left(p_{S_1(Y), X} + p_{B, Y}\right) \bmod 3$$
+$$p(S_1(B), X) = \big(p(S_1(Y), X) + p(B, Y)\big) \bmod 3$$
 
 Summing the two equations modulo $3$ and applying **(9)**, we obtain:
 
-$$\left(p_{S_0(A), Y} + p_{S_1(B), X}\right) \bmod 3 = \left(p_{A, X} + p_{B, Y}\right) \bmod 3 \qquad (10)$$
+$$\big(p(S_0(A), Y) + p(S_1(B), X)\big) \bmod 3 = \big(p(A, X) + p(B, Y)\big) \bmod 3 \qquad (10)$$
 
 Given a sequence of $\text{SwR}$ operations $\text{SwR}_1, \text{SwR}_2, \text{SwR}_3, \dots$, let $P$ be the set of the $8$ corner positions. For any $j \in P$, let $N_k(j)$ denote the color numbering of the piece located at position $j$ after the $k$-th $\text{SwR}$ (with $k = 0$ representing the initial configuration), and let $B(j)$ denote the reference numbering associated with position $j$. We define:
 
-$$W_k = \left(\sum_{j \in P} p_{N_k(j), B(j)}\right) \bmod 3$$
+$$W_k = \left(\sum_{j \in P} p(N_k(j), B(j))\right) \bmod 3$$
 
 Since each $\text{SwR}$ affects only two corner positions (leaving all other terms in the sum unchanged) and preserves the sum of their two relative rotations modulo $3$ by **(10)**, it follows that:
 
@@ -183,7 +187,7 @@ Therefore, once the pieces are placed in the desired positions, given any target
 
 Applying the same reasoning to edges, noting that each edge has $2$ exposed faces instead of $3$, let $P_E$ denote the set of the $12$ edge positions, and let $W'_k$ be the corresponding sum of relative edge rotations:
 
-$$W'_k = \left(\sum_{j \in P_E} p'_{N_k(j), B(j)}\right) \bmod 2 = W'_0$$
+$$W'_k = \left(\sum_{j \in P_E} p'(N_k(j), B(j))\right) \bmod 2 = W'_0$$
 
 We therefore arrive at the same conclusion:
 
