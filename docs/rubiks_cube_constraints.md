@@ -1,5 +1,5 @@
 
-## 1. Pieces' position
+## 1. Pieces' Position
 
 ### 1.1 Swaps, Cycles, and Parity
 
@@ -94,3 +94,7 @@ From **(4)**, it follows that starting from a solved cube, there is no sequence 
 Therefore, starting from the solved cube, from (3) we known that we can reach any even parity configuration by repeatedly applying these $2$-swap. To reach configurations where both sets have odd parity, it suffices to first apply a single $90^\circ$ outer face rotation, which brings both sets to odd parity, and then proceed in the same way using **(3)**. Combining this with **(4)**, we can conclude that:
 
 > **(5)** Using the allowed moves of the 3x3 Rubik's Cube, a configuration of piece positions is reachable if and only if the edge set and the corner set have the same parity.
+
+## 2. Pieces' Rotation
+
+### 2.1 Tracking Piece Rotation
