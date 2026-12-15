@@ -182,7 +182,7 @@ Applying the same reasoning to edges, noting that each edge has $2$ exposed face
 
 $$W'_k = \left(\sum_{j \in P_E} p'(N_k(j), B(j))\right) \bmod 2 = W'_0$$
 
-[Experiment X](../experiments/experiment_xx.ipynb) shows a sequence of moves that allows applying $R$ and $R^{-1}$ to two arbitrary corners or edges, respectively, while keeping their positions and the rest of the cube unchanged.
+[Experiment 3](../experiments/experiment_03.ipynb) shows a sequence of moves that allows applying $R$ and $R^{-1}$ to two arbitrary corners or edges, respectively, while keeping their positions and the rest of the cube unchanged.
 
 Therefore, once the pieces are placed in the desired positions, given any target configuration of relative rotations $(C_1, C_2, \dots, C_n)$ with total sum $W_0$, we can apply this sequence repeatedly to arbitrarily set the rotations of the first $n-1$ pieces (using the $n$-th piece to compensate). The rotation of the last piece will necessarily be such that $W_0$ remains constant, meaning it will match $C_n$. Combining this with (11), it follows that:
 
