@@ -12,19 +12,19 @@ We associate a base position with each element, when every element is in its bas
 If from each element we draw an arrow pointing to its base position, we notice that cycles are formed. Elements that are already in their base position form cycles of length $1$.
 
 <p align="center">
-  <img src="images/cycles_example.png" alt="Cycles formation" width="400">
+  <img src="images/cycles_example.png" alt="Cycles formation" height="120">
 </p>
 
 If we perform a swap between two elements in two different cycles, we see that they merge into a single cycle.
 
 <p align="center">
-  <img src="images/cycles_merge.png" alt="Merging cycles" width="400">
+  <img src="images/cycles_merge.png" alt="Merging cycles" height="120">
 </p>
 
 If we perform a swap between two elements in the same cycle, we see that it splits into $2$ cycles.
 
 <p align="center">
-  <img src="images/cycles_split.png" alt="Splitting a cycle" width="400">
+  <img src="images/cycles_split.png" alt="Splitting a cycle" height="120">
 </p>
 
 As a result, applying any swap can only increase or decrease the number of cycles by $1$.
@@ -52,7 +52,7 @@ Since a corner cannot take the position of an edge and vice versa, we can split 
 We number the possible positions of corners and edges separately and arbitrarily. This numbering is not based on absolute position in space, but rather on the $6$ center squares, whose relative positions cannot be changed. This has the advantage that rotating the entire cube does not count as a displacement of the pieces. Indeed, rotating the whole cube in space cannot change whether it is solved or not.
 
 <p align="center">
-  <img src="images/cube_positions.png" alt="Cube_Positions" width="300">
+  <img src="images/cube_positions.png" alt="Cube_Positions" height="400">
 </p>
 
 Therefore, when the cube is solved, if we draw arrows from each piece to its base position, the sets of corners and edges are characterized by $8$ and $12$ cycles of length $1$, respectively.
@@ -70,7 +70,7 @@ All of these rotations can be obtained by repeating a $90^\circ$ rotation. Moreo
 When we rotate an outer face by $90^\circ$, we cause a cyclic shift of the corners and edges on that face in the same direction. In the case of a 3x3 cube, this displacement is equivalent to applying an odd number of swaps to both the corner set and the edge set:
 
 <p align="center">
-  <img src="images/face_rotation_swaps.png" alt="Outer face rotation as swaps" width="300">
+  <img src="images/face_rotation_swaps.png" alt="Outer face rotation as swaps" height="400">
 </p>
 
 Therefore, applying **(1)**, every $90^\circ$ rotation of an outer face changes the parity of both the corner set and the edge set. Since both sets start with the same parity, it follows that:
