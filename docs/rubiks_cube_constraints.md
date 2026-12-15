@@ -142,19 +142,18 @@ Since $S_1$ is the inverse transformation of $S_0$, we have $S_1(S_0(A)) = A$, a
 
 $$p(S_1(S_0(A)), X) = p(A, X)$$
 
+Let $m = p(S_0(A), Y)$ and $n = p(A, X)$, so $S_0(A) = R^m(Y)$ and $A = R^n(X)$ by **(6)**.
+
 Applying **(6)**, **(8a)**, and **(8b)** gives:
 
 $$
-\begin{gathered}
-\text{Let } m = p(S_0(A), Y) \text{ and } n = p(A, X), \text{ so } S_0(A) = R^m(Y) \text{ and } A = R^n(X) \text{ by (6).} \\[8pt]
 \begin{aligned}
-p(A, X) = p(S_1(S_0(A)), X) &= p(S_1(R^m(Y)), X) \\[4pt]
-&= \big(p(S_1(Y), X) + m\big) \bmod 3 \\[4pt]
-&= \big(p(S_1(Y), X) + p(S_0(R^n(X)), Y)\big) \bmod 3 \\[4pt]
-&= \big(p(S_1(Y), X) + p(S_0(X), Y) + n\big) \bmod 3 \\[4pt]
+p(A, X) = p(S_1(S_0(A)), X) &= p(S_1(R^m(Y)), X) \\
+&= \big(p(S_1(Y), X) + m\big) \bmod 3 \\
+&= \big(p(S_1(Y), X) + p(S_0(R^n(X)), Y)\big) \bmod 3 \\
+&= \big(p(S_1(Y), X) + p(S_0(X), Y) + n\big) \bmod 3 \\
 &= \big(p(S_1(Y), X) + p(S_0(X), Y) + p(A, X)\big) \bmod 3
 \end{aligned}
-\end{gathered}
 $$
 
 Subtracting $p(A, X)$ modulo $3$ from both sides, we obtain:
