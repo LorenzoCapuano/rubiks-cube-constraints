@@ -105,7 +105,7 @@ Assume we observe each corner so that all $3$ of its exposed faces are visible. 
 
 We define the relative rotation of a numbering $B$ with respect to a numbering $A$ as the minimum number of clockwise rotations $R$ that $A$ must undergo to match $B$:
 
-$$p_{B,A} = k \bmod 3, \quad \text{where } R^k(A) = B \tag{6}$$
+$$p_{B,A} = k \bmod 3, \quad \text{where } R^k(A) = B \qquad (6)$$
 
 <p align="center">
   <img src="images/relative_rotations.png" alt="Relative rotations" width="400">
@@ -134,9 +134,9 @@ This means that any rotation constraint imposed by $\text{SwR}$ also applies to 
 
 From **(7)**, it follows that after $\text{SwR}(a, b)$, both $p_{S_0(A), Y}$ and $p_{S_1(B), X}$ are well-defined. Moreover, since $S_0$ and $S_1$ are rigid rotations that preserve clockwise orientation by **(7)**, applying a rotation $R^k$ to $A$ before $\text{SwR}$ is equivalent to applying the same rotation to $S_0(A)$ (i.e., $S_0(R^k(A)) = R^k(S_0(A))$, and analogously for $S_1$ and $B$). Using **(6)**, we obtain:
 
-$$p_{S_0(R^k(A)), Y} = (p_{S_0(A), Y} + k) \bmod 3 \tag{8a}$$
+$$p_{S_0(R^k(A)), Y} = (p_{S_0(A), Y} + k) \bmod 3 \qquad (8a)$$
 
-$$p_{S_1(R^k(B)), X} = (p_{S_1(B), X} + k) \bmod 3 \tag{8b}$$
+$$p_{S_1(R^k(B)), X} = (p_{S_1(B), X} + k) \bmod 3 \qquad (8b)$$
 
 Since $S_1$ is the inverse transformation of $S_0$, we have $S_1(S_0(A)) = A$, and therefore:
 
@@ -155,7 +155,7 @@ $$
 
 Subtracting $p_{A, X}$ modulo $3$ from both sides, we obtain:
 
-$$\left(p_{S_1(Y), X} + p_{S_0(X), Y}\right) \bmod 3 = 0 \tag{9}$$
+$$\left(p_{S_1(Y), X} + p_{S_0(X), Y}\right) \bmod 3 = 0 \qquad (9)$$
 
 From **(6)**, **(8a)**, and **(8b)**, we have:
 
@@ -165,7 +165,7 @@ $$p_{S_1(B), X} = \left(p_{S_1(Y), X} + p_{B, Y}\right) \bmod 3$$
 
 Summing the two equations modulo $3$ and applying **(9)**, we obtain:
 
-$$\left(p_{S_0(A), Y} + p_{S_1(B), X}\right) \bmod 3 = \left(p_{A, X} + p_{B, Y}\right) \bmod 3 \tag{10}$$
+$$\left(p_{S_0(A), Y} + p_{S_1(B), X}\right) \bmod 3 = \left(p_{A, X} + p_{B, Y}\right) \bmod 3 \qquad (10)$$
 
 Given a sequence of $\text{SwR}$ operations $\text{SwR}_1, \text{SwR}_2, \text{SwR}_3, \dots$, let $P$ be the set of the $8$ corner positions. For any $j \in P$, let $N_k(j)$ denote the color numbering of the piece located at position $j$ after the $k$-th $\text{SwR}$ (with $k = 0$ representing the initial configuration), and let $B(j)$ denote the reference numbering associated with position $j$. We define:
 
@@ -173,7 +173,7 @@ $$W_k = \left(\sum_{j \in P} p_{N_k(j), B(j)}\right) \bmod 3$$
 
 Since each $\text{SwR}$ affects only two corner positions (leaving all other terms in the sum unchanged) and preserves the sum of their two relative rotations modulo $3$ by **(10)**, it follows that:
 
-$$W_{k+1} = W_k \quad \forall k \ge 0 \implies W_k = W_0 \tag{11}$$
+$$W_{k+1} = W_k \quad \forall k \ge 0 \implies W_k = W_0 \qquad (11)$$
 
 [Experiment X](../experiments/experiment_xx.ipynb) shows a sequence of moves that allows applying $R$ and $R^{-1}$ to two arbitrary corners or edges, respectively, while keeping their positions and the rest of the cube unchanged.
 
