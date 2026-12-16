@@ -38,6 +38,47 @@ tales_face = [[6,3,0,7,4,1,8,5,2,
 
 face_name = {'x+':1, 'x-':3, 'y+':2, 'y-':4, 'z+':0, 'z-':5}
 
+def do_move(datas, norm_move, view, times=1):
+    for data in datas:
+        for _ in range(times):
+            for (a,b) in norm_move:
+                a,b = view[a], view[b]
+                data[a], data[b] = data[b], data[a] 
+
+class MoveNorm:
+    def __init__(self, swaps, inv_move = None):
+        self.swaps = swaps
+
+        if inv_move is None:
+            self.inv_move = MoveNorm(swaps[::-1], inv_move=self)
+        else:
+            self.inv_move = inv_move
+
+    def inv(self):
+        return self.inv_move
+
+class SequenceMove:
+    def __init__(self, moves, inv_seq = None):
+            self.moves = moves
+
+            if inv_seq is None:
+                self.inv_move = SequenceMove([(m[0].inv(), m[1]) for m in reversed(moves)], inv_seq=self)
+            else:
+                self.inv_move = inv_seq
+    
+    def inv(self):
+        return self.inv_move
+
+    def perform(self, datas, times=1):
+        for (move, view_name) in self.moves:
+            do_move(datas, move.swaps, tales_face[face_name[view_name]], times=times)
+
+rotate_face = MoveNorm([(0,6), (6,8), (8,2), #shift front corners
+                        (3,7), (7,5), (5,1), #shift front middle pieces
+                        (10,19), (19,16), (16,13), #shift lateral middle
+                        (9,18), (18,15), (15,12), #shift 1st lateral corner
+                        (20,17), (17,14), (14,11), #shift 2st lateral corner
+                        ])
 
 rotate_face_o = [(0,6), (6,8), (8,2), #shift front corners
                (3,7), (7,5), (5,1), #shift front middle pieces
@@ -56,18 +97,11 @@ rotate_face_a = [(0,2), (8,2), (6,8), #shift front corners
 swap_corners_0 = [(0,6), (9, 18), (17, 20)]
 
 
-def do_move(datas, norm_move, views_items, view, times=1):
-    for data in datas:
-        for _ in range(times):
-            for (a,b) in norm_move:
-                a,b = views_items[view][a], views_items[view][b]
-                data[a], data[b] = data[b], data[a] 
-
-def shuffle(datas, n_it, list_moves, views_items, list_views):
+def shuffle(datas, n_it, list_moves, list_views):
     for _ in range(n_it):
         move, view = random.randrange(len(list_moves)), random.randrange(len(list_views))
         move, view = list_moves[move], list_views[view]
-        do_move(datas, move, views_items, view)
+        do_move(datas, move, tales_face[view])
 
 def get_solved_cube():
     return (
