@@ -97,11 +97,12 @@ rotate_face_a = [(0,2), (8,2), (6,8), #shift front corners
 swap_corners_0 = [(0,6), (9, 18), (17, 20)]
 
 
-def shuffle(datas, n_it, list_moves, list_views):
+def shuffle(datas, n_it, list_moves):
+    list_views = tales_face
     for _ in range(n_it):
         move, view = random.randrange(len(list_moves)), random.randrange(len(list_views))
         move, view = list_moves[move], list_views[view]
-        do_move(datas, move, tales_face[view])
+        do_move(datas, move.swaps, view)
 
 def get_solved_cube():
     return (

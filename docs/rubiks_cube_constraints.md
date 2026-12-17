@@ -189,3 +189,5 @@ Therefore, once the pieces are placed in the desired positions, given any target
 > **(12)** For any reachable arrangement of piece positions, a configuration of relative corner rotations $(C_1, C_2, \dots, C_8)$ is reachable if and only if its sum modulo $3$ equals $W_0$.
 
 > **(13)** For any reachable arrangement of piece positions, a configuration of relative edge rotations $(E_1, E_2, \dots, E_{12})$ is reachable if and only if its sum modulo $2$ equals $W'_0$.
+
+*(See [Experiment 4](../experiments/experiment_04.ipynb))*
