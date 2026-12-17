@@ -186,8 +186,8 @@ $$W'_k = \left(\sum_{j \in P_E} p'(N_k(j), B(j))\right) \bmod 2 = W'_0$$
 
 Therefore, once the pieces are placed in the desired positions, given any target configuration of relative rotations $(C_1, C_2, \dots, C_n)$ with total sum $W_0$, we can apply this sequence repeatedly to arbitrarily set the rotations of the first $n-1$ pieces (using the $n$-th piece to compensate). The rotation of the last piece will necessarily be such that $W_0$ remains constant, meaning it will match $C_n$. Combining this with (11), it follows that:
 
-> **(12)** For any reachable arrangement of piece positions, a configuration of relative corner rotations $(C_1, C_2, \dots, C_8)$ is reachable if and only if its sum modulo $3$ equals $W_0$.
+> **(12a)** For any reachable arrangement of piece positions, a configuration of relative corner rotations $(C_1, C_2, \dots, C_8)$ is reachable if and only if its sum modulo $3$ equals $W_0$.
 
-> **(13)** For any reachable arrangement of piece positions, a configuration of relative edge rotations $(E_1, E_2, \dots, E_{12})$ is reachable if and only if its sum modulo $2$ equals $W'_0$.
+> **(12b)** For any reachable arrangement of piece positions, a configuration of relative edge rotations $(E_1, E_2, \dots, E_{12})$ is reachable if and only if its sum modulo $2$ equals $W'_0$.
 
 *(See [Experiment 4](../experiments/experiment_04.ipynb))*
